@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Skills 熱門排行 — 2026-12-06</title>
+<style>
+  :root{
+    --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;
+    --blue:#58a6ff;--purple:#bc8cff;--green:#3fb950;--orange:#f0883e;--teal:#39d5c5;
+    --text:#e6edf3;--muted:#8b949e;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f6f8fa;--surface:#ffffff;--surface2:#eef1f5;--border:#d0d7de;
+      --blue:#0969da;--purple:#8250df;--green:#1a7f37;--orange:#bc4c00;--teal:#0f766e;
+      --text:#1f2328;--muted:#59636e;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f8fa;--surface:#ffffff;--surface2:#eef1f5;--border:#d0d7de;
+    --blue:#0969da;--purple:#8250df;--green:#1a7f37;--orange:#bc4c00;--teal:#0f766e;
+    --text:#1f2328;--muted:#59636e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.6;padding:0 16px 48px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header{padding:32px 0 20px;border-bottom:1px solid var(--border);margin-bottom:20px}
+  .eyebrow{color:var(--purple);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:clamp(24px,4vw,34px);margin:6px 0 8px}
+  .lead{color:var(--muted);font-size:15px}
+  .stamp{margin-top:12px;font-size:13px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .stamp b{color:var(--text);font-weight:600}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+  .toolbar .label{color:var(--muted);font-size:13px;margin-right:4px}
+  .chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip.new-chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)}
+  .count{color:var(--muted);font-size:13px;margin-left:auto}
+  .section-title{font-size:20px;margin:36px 0 6px;display:flex;align-items:center;gap:10px}
+  .section-title::before{content:"";width:4px;height:20px;background:var(--teal);border-radius:2px}
+  .section-note{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;filter:grayscale(var(--g,0))}
+  .card.hidden{display:none}
+  .top{display:flex;align-items:flex-start;gap:12px}
+  .rank{flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-family:ui-monospace,Menlo,monospace;background:var(--surface2);color:var(--blue)}
+  .rank.top3{background:var(--orange);color:#fff}
+  .name{font-weight:600;font-size:16px;word-break:break-word;font-family:ui-monospace,Menlo,monospace}
+  .repo{color:var(--muted);font-size:12px;word-break:break-all}
+  .badges{display:flex;flex-wrap:wrap;gap:6px}
+  .badge{font-size:11px;padding:2px 8px;border-radius:6px;border:1px solid var(--border);color:var(--muted)}
+  .badge.cc{color:var(--orange);border-color:var(--orange)}
+  .badge.cp{color:var(--blue);border-color:var(--blue)}
+  .badge.cx{color:var(--green);border-color:var(--green)}
+  .badge.new{background:var(--orange);color:#fff;border-color:var(--orange);font-weight:700}
+  .desc{font-size:14px;color:var(--text)}
+  .use{font-size:13px;color:var(--muted);border-left:3px solid var(--border);padding-left:10px}
+  .use b{color:var(--teal);font-weight:600}
+  .metric{font-size:12px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .metric b{color:var(--text)}
+  .note{margin-top:28px;font-size:13px;color:var(--muted);background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px}
+  .note h3{font-size:14px;color:var(--text);margin-bottom:6px}
+  .note ul{padding-left:18px}
+  .note a{color:var(--blue)}
+  .empty{display:none;color:var(--muted);padding:24px 0}
+  .empty.show{display:block}
+  footer{margin-top:40px;color:var(--muted);font-size:12px;text-align:center}
+  @media (max-width:480px){ .count{margin-left:0;width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Daily AI Skills Report</div>
+  <h1>AI Skills 熱門排行</h1>
+  <p class="lead">Claude Code · GitHub Copilot · OpenAI Codex 之熱門 skills 與自動化指令，依熱度與實用性排序（不分類）。另設「軟體設計哲學」專區。</p>
+  <div class="stamp">報告生成時間 <b>2026-12-06 19:15:10 UTC</b> ・ 資料窗口：2026-12-06 當日搜尋快照（見文末說明）</div>
+</header>
+
+<div class="toolbar" role="group" aria-label="篩選">
+  <span class="label">平台</span>
+  <button class="chip" data-filter="platform" data-value="all" aria-pressed="true">全部</button>
+  <button class="chip" data-filter="platform" data-value="cc" aria-pressed="false">Claude Code</button>
+  <button class="chip" data-filter="platform" data-value="cp" aria-pressed="false">GitHub Copilot</button>
+  <button class="chip" data-filter="platform" data-value="cx" aria-pressed="false">Codex</button>
+  <span class="label" style="margin-left:12px">狀態</span>
+  <button class="chip new-chip" data-filter="new" data-value="new" aria-pressed="false">★ 新上榜 (New)</button>
+  <span class="count" id="count"></span>
+</div>
+
+<h2 class="section-title">TOP 20 熱門 Skills 排行</h2>
+<p class="section-note">排名依熱度（星數、安裝數）與實用性綜合判斷。第 11–20 名依序灰度遞增（#11 灰度 0 → #20 灰度 1）。「★ NEW」指相較前次快照（2026-11-29）未出現在榜單者。星數標示「API 驗證」者為 2026-11-29 直接查詢值；其餘為搜尋摘要或社群文章數字，未逐一核對。</p>
+
+<div class="grid" id="main-grid">
+
+  <!-- 1 -->
+  <article class="card" data-platform="gen" data-new="0" style="--g:0">
+    <div class="top"><div class="rank top3">01</div><div>
+      <div class="name">grill-me</div><div class="repo">mattpocock/skills</div></div></div>
+    <div class="badges"><span class="badge">通用 SKILL.md</span></div>
+    <div class="desc">寫程式前像面試官一樣逐一追問計畫中的假設與盲點，直到需求清楚為止。</div>
+    <div class="use"><b>應用場景：</b>開工前釐清需求、設計決策前壓力測試方案。</div>
+    <div class="metric">GitHub Stars <b>335,423</b> ・ 2026-11-29 API 驗證</div>
+  </article>
+
+  <!-- 2 -->
+  <article class="card" data-platform="cc" data-new="0" style="--g:0">
+    <div class="top"><div class="rank top3">02</div><div>
+      <div class="name">superpowers</div><div class="repo">obra/superpowers</div></div></div>
+    <div class="badges"><span class="badge">通用 SKILL.md</span><span class="badge cc">Claude Code</span></div>
+    <div class="desc">把 agent 由腦力激盪推進到規格、測試先行與分步實作的工作流程套件，今日搜尋中被多篇清單列為首選。</div>
+    <div class="use"><b>應用場景：</b>中大型功能開發，確保先設計、再測試、再實作。</div>
+    <div class="metric">GitHub Stars <b>329,736</b> ・ 2026-11-29 API 驗證；搜尋摘要稱 293K+</div>
+  </article>
+
+  <!-- 3 -->
+  <article class="card" data-platform="cc" data-new="0" style="--g:0">
+    <div class="top"><div class="rank top3">03</div><div>
+      <div class="name">anthropics/skills</div><div class="repo">anthropics/skills（官方）</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span></div>
+    <div class="desc">Anthropic 官方 skills 套件，含 Skill Creator 與文件類 skills（Word / PDF / PPT / 試算表）。</div>
+    <div class="use"><b>應用場景：</b>直接安裝官方 skill 處理文件工作，或用 Skill Creator 撰寫自己的 skill。</div>
+    <div class="metric">GitHub Stars <b>202,251</b> ・ 2026-11-29 API 驗證</div>
+  </article>
+
+  <!-- 4 -->
+  <article class="card" data-platform="cc" data-new="0" style="--g:0">
+    <div class="top"><div class="rank">04</div><div>
+      <div class="name">frontend-design</div><div class="repo">Anthropic 官方 skill（社群版亦流通）</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span></div>
+    <div class="desc">前端介面設計 skill，引導 agent 產出有風格、非模板化的 UI 元件與頁面。</div>
+    <div class="use"><b>應用場景：</b>快速做出有設計感的登陸頁、儀表板與元件原型。</div>
+    <div class="metric">安裝數 <b>277K+</b> ・ 社群文章摘要（未逐一核對）</div>
+  </article>
+
+  <!-- 5 -->
+  <article class="card" data-platform="cc" data-new="0" style="--g:0">
+    <div class="top"><div class="rank">05</div><div>
+      <div class="name">gstack</div><div class="repo">garrytan/gstack</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span></div>
+    <div class="desc">以角色分工的 Claude Code 工作流設定，涵蓋規劃、實作與審查的指令組合。</div>
+    <div class="use"><b>應用場景：</b>把單一 agent 的開發流程拆成多個角色，逐段把關品質。</div>
+    <div class="metric">GitHub Stars <b>143,006</b> ・ 2026-11-29 API 驗證</div>
+  </article>
+
+  <!-- 6 -->
+  <article class="card" data-platform="cc" data-new="0" style="--g:0">
+    <div class="top"><div class="rank">06</div><div>
+      <div class="name">awesome-claude-skills</div><div class="repo">ComposioHQ/awesome-claude-skills</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span></div>
+    <div class="desc">大型 skills 索引清單，依用途整理可安裝的社群 skills。</div>
+    <div class="use"><b>應用場景：</b>找既有 skill 前先在此索引搜尋，避免重造輪子。</div>
+    <div class="metric">GitHub Stars <b>約 55.2K</b> ・ 2026-04 搜尋摘要（未驗證）</div>
+  </article>
+
+  <!-- 7 -->
+  <article class="card" data-platform="cc" data-new="1" style="--g:0">
+    <div class="top"><div class="rank">07</div><div>
+      <div class="name">awesome-claude-code</div><div class="repo">社群策展清單（CC0 授權）</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span><span class="badge new">NEW</span></div>
+    <div class="desc">涵蓋 skills、hooks、slash commands 與 plugins 的策展清單，持續維護。</div>
+    <div class="use"><b>應用場景：</b>盤點 Claude Code 生態系的指令與外掛，作為新工具的入口。</div>
+    <div class="metric">星數 <b>未取得</b> ・ 搜尋摘要稱 CC0、持續維護</div>
+  </article>
+
+  <!-- 8 -->
+  <article class="card" data-platform="cp" data-new="0" style="--g:0">
+    <div class="top"><div class="rank">08</div><div>
+      <div class="name">awesome-copilot</div><div class="repo">github/awesome-copilot</div></div></div>
+    <div class="badges"><span class="badge cp">GitHub Copilot</span></div>
+    <div class="desc">GitHub 官方的 Copilot 客製化目錄，收錄 skills、agents 與 instructions。</div>
+    <div class="use"><b>應用場景：</b>為 Copilot 尋找並套用團隊可用的 agent 與指令範本。</div>
+    <div class="metric">收錄約 <b>418</b> skills ・ 搜尋摘要（未驗證）</div>
+  </article>
+
+  <!-- 9 -->
+  <article class="card" data-platform="cc" data-new="1" style="--g:0">
+    <div class="top"><div class="rank">09</div><div>
+      <div class="name">handoff</div><div class="repo">社群 skill（Firecrawl 清單列名）</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span><span class="badge new">NEW</span></div>
+    <div class="desc">把目前 session 壓縮成 markdown 交接文件，讓新 session 能接續工作。</div>
+    <div class="use"><b>應用場景：</b>上下文過長或換人接手時，保留決策與進度而不必重講。</div>
+    <div class="metric">星數 <b>未取得</b> ・ 第三方清單列名</div>
+  </article>
+
+  <!-- 10 -->
+  <article class="card" data-platform="cc" data-new="1" style="--g:0">
+    <div class="top"><div class="rank">10</div><div>
+      <div class="name">SuperClaude</div><div class="repo">SuperClaude 指令集</div></div></div>
+    <div class="badges"><span class="badge cc">Claude Code</span><span class="badge new">NEW</span></div>
+    <div class="desc">提供約 30 個 slash commands，覆蓋完整開發生命週期（規劃、實作、測試、文件）。</div>
+    <div class="use"><b>應用場景：</b>一次取得整套開發指令，適合想快速建立標準流程的團隊。</div>
+    <div class="metric">指令數 <b>約 30</b> ・ 搜尋摘要（未驗證）</div>
+  </article>
+
+  <!-- 11 : grayscale 0 -->
+  <article class="card" data-platform="cp" data-new="0" style="--g:0">
+    <div class="top"><div class="rank">11</div><div>
+      <div class="name">Copilot Agent Skills</div><div class="repo">GitHub 官方功能（2025-12-18 上線）</div></div></div>
+    <div class="badges"><span class="badge cp">GitHub Copilot</span></div>
+    <div class="desc">Copilot 讀取 SKILL.md 形式的工作流程；cloud agent、CLI 與 VS Code agent 模式皆可使用。</div>
+    <div class="use"><b>應用場景：</b>把測試、除錯、部署流程寫成 skill，只在相關任務時載入。</div>
+    <div class="metric">官方文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 12 : grayscale 0.111 -->
+  <article class="card" data-platform="cx" data-new="0" style="--g:0.111">
+    <div class="top"><div class="rank">12</div><div>
+      <div class="name">Codex Agent Skills</div><div class="repo">.agents/skills（repo）・ $HOME/.agents/skills</div></div></div>
+    <div class="badges"><span class="badge cx">Codex</span></div>
+    <div class="desc">Codex 採漸進式載入：先讀 name / description，選中後才載入 SKILL.md。</div>
+    <div class="use"><b>應用場景：</b>把重複的 repo 流程沉澱成 skill，降低上下文佔用。</div>
+    <div class="metric">官方文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 13 : grayscale 0.222 -->
+  <article class="card" data-platform="cp" data-new="0" style="--g:0.222">
+    <div class="top"><div class="rank">13</div><div>
+      <div class="name">gh skill</div><div class="repo">GitHub CLI · 安裝 skills</div></div></div>
+    <div class="badges"><span class="badge cp">GitHub Copilot</span></div>
+    <div class="desc">以 GitHub CLI 從 repo 安裝與管理 skills，免手動複製檔案。</div>
+    <div class="use"><b>應用場景：</b>團隊共用同一組 skill，以版本化方式安裝到各人環境。</div>
+    <div class="metric">官方文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 14 : grayscale 0.333 -->
+  <article class="card" data-platform="gen" data-new="0" style="--g:0.333">
+    <div class="top"><div class="rank">14</div><div>
+      <div class="name">AGENTS.md</div><div class="repo">跨工具 repo 規範檔</div></div></div>
+    <div class="badges"><span class="badge">通用</span><span class="badge cx">Codex</span></div>
+    <div class="desc">repo 層級的持久指令（架構、測試指令、程式風格），供 agent 每次啟動時讀取。</div>
+    <div class="use"><b>應用場景：</b>寫下建置與測試指令，讓 agent 不必每次重新探索專案。</div>
+    <div class="metric">官方文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 15 : grayscale 0.444 -->
+  <article class="card" data-platform="cx" data-new="0" style="--g:0.444">
+    <div class="top"><div class="rank">15</div><div>
+      <div class="name">Codex Automations</div><div class="repo">排程執行 skill</div></div></div>
+    <div class="badges"><span class="badge cx">Codex</span></div>
+    <div class="desc">以固定節奏自動執行 skill，無需人工逐次輸入指令。</div>
+    <div class="use"><b>應用場景：</b>每日彙整報告、定期檢查相依套件或過期文件。</div>
+    <div class="metric">官方文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 16 : grayscale 0.556 -->
+  <article class="card" data-platform="cp" data-new="0" style="--g:0.556">
+    <div class="top"><div class="rank">16</div><div>
+      <div class="name">.claude/skills 相容讀取</div><div class="repo">Copilot 會自動讀取既有 Claude 目錄</div></div></div>
+    <div class="badges"><span class="badge cp">GitHub Copilot</span><span class="badge cc">Claude Code</span></div>
+    <div class="desc">Copilot 會自動載入 .claude/skills 內容，同一份 skill 可跨兩個平台使用。</div>
+    <div class="use"><b>應用場景：</b>維護單一 skill 來源，避免 Claude 與 Copilot 規則不一致。</div>
+    <div class="metric">官方文件說明 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 17 : grayscale 0.667 -->
+  <article class="card" data-platform="cp" data-new="1" style="--g:0.667">
+    <div class="top"><div class="rank">17</div><div>
+      <div class="name">.instructions.md</div><div class="repo">Copilot 自訂指令</div></div></div>
+    <div class="badges"><span class="badge cp">GitHub Copilot</span><span class="badge new">NEW</span></div>
+    <div class="desc">適用於幾乎所有任務的簡單指令（程式風格、語言規範）；複雜流程則改用 skills。</div>
+    <div class="use"><b>應用場景：</b>把團隊編碼規範寫成常駐指令，每次對話自動套用。</div>
+    <div class="metric">官方文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 18 : grayscale 0.778 -->
+  <article class="card" data-platform="cx" data-new="1" style="--g:0.778">
+    <div class="top"><div class="rank">18</div><div>
+      <div class="name">Codex GitHub Action</div><div class="repo">CI 中執行同一套 workflow</div></div></div>
+    <div class="badges"><span class="badge cx">Codex</span><span class="badge new">NEW</span></div>
+    <div class="desc">把本機已驗證的 Codex 流程搬到 CI，與 AGENTS.md、repo skills 共用設定。</div>
+    <div class="use"><b>應用場景：</b>PR 自動審查或文件檢查，與本機行為保持一致。</div>
+    <div class="metric">OpenAI 2026-03 部落格提及 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 19 : grayscale 0.889 -->
+  <article class="card" data-platform="gen" data-new="0" style="--g:0.889">
+    <div class="top"><div class="rank">19</div><div>
+      <div class="name">Agent Skills 開放標準</div><div class="repo">跨平台 SKILL.md 格式</div></div></div>
+    <div class="badges"><span class="badge">通用</span></div>
+    <div class="desc">同一份 skill 可被多家 agent 讀取，是 Claude、Copilot、Codex 共通的格式基礎。</div>
+    <div class="use"><b>應用場景：</b>撰寫可攜式 skill，避免綁定單一工具。</div>
+    <div class="metric">規格文件 ・ 功能狀態已確認</div>
+  </article>
+
+  <!-- 20 : grayscale 1 -->
+  <article class="card" data-platform="gen" data-new="0" style="--g:1">
+    <div class="top"><div class="rank">20</div><div>
+      <div class="name">skills.sh</div><div class="repo">skill 目錄與安裝入口</div></div></div>
+    <div class="badges"><span class="badge">通用</span></div>
+    <div class="desc">集中列出可安裝 skills 的目錄網站，附安裝指令與來源連結。</div>
+    <div class="use"><b>應用場景：</b>比較同類 skill 的來源與安裝方式後再決定採用。</div>
+    <div class="metric">目錄服務 ・ 搜尋摘要（未驗證數量）</div>
+  </article>
+</div>
+
+<h2 class="section-title">軟體設計哲學專區</h2>
+<p class="section-note">挑選「實質幫助工程師產出良好程式碼」的 skills，多以 John Ousterhout《A Philosophy of Software Design》為核心。本專區依實用性排列，不與上方 TOP 20 合併計分。</p>
+
+<div class="grid" id="design-grid">
+
+  <article class="card" data-platform="gen" data-new="1" style="--g:0">
+    <div class="top"><div class="rank top3">D1</div><div>
+      <div class="name">john-ousterhout-skills</div><div class="repo">mhenke/john-ousterhout-skills</div></div></div>
+    <div class="badges"><span class="badge">通用 SKILL.md</span><span class="badge new">NEW</span></div>
+    <div class="desc">15 條行為規則，加上批判（critique）與審查（audit）指令，偏向策略性設計而非短期速度。</div>
+    <div class="use"><b>應用場景：</b>讓 agent 在動手前先評估模組深度與複雜度來源，減少淺層介面。</div>
+    <div class="metric">星數 <b>未取得</b> ・ 搜尋摘要</div>
+  </article>
+
+  <article class="card" data-platform="gen" data-new="1" style="--g:0">
+    <div class="top"><div class="rank top3">D2</div><div>
+      <div class="name">a-philosophy-of-software-design</div><div class="repo">ciembor/agent-rules-books</div></div></div>
+    <div class="badges"><span class="badge">通用 SKILL.md</span><span class="badge new">NEW</span></div>
+    <div class="desc">將 Ousterhout 原書的觀點整理成可安裝 skill，以 npx skills add 安裝，MIT 授權。</div>
+    <div class="use"><b>應用場景：</b>程式碼審查時套用「深模組、資訊隱藏、定義不存在的錯誤」等準則。</div>
+    <div class="metric">GitHub Stars <b>3,324</b> ・ 搜尋摘要（未驗證）</div>
+  </article>
+
+  <article class="card" data-platform="gen" data-new="0" style="--g:0">
+    <div class="top"><div class="rank">D3</div><div>
+      <div class="name">software-design-philosophy</div><div class="repo">luoling8192/software-design-philosophy-skill</div></div></div>
+    <div class="badges"><span class="badge">通用 SKILL.md</span><span class="badge cc">Claude Code</span></div>
+    <div class="desc">把 Ousterhout 的核心概念（複雜度、資訊隱藏、設計深度）轉成實務指引，可經 Claude Code 或 Skills.sh 安裝。</div>
+    <div class="use"><b>應用場景：</b>新功能設計階段，請 agent 先提出介面草案再實作。</div>
+    <div class="metric">星數 <b>約 272</b> ・ 搜尋摘要（未驗證）</div>
+  </article>
+
+  <article class="card" data-platform="gen" data-new="1" style="--g:0">
+    <div class="top"><div class="rank">D4</div><div>
+      <div class="name">software-design-agent-skill</div><div class="repo">npm 套件（MIT，v1.0.1）</div></div></div>
+    <div class="badges"><span class="badge">通用</span><span class="badge new">NEW</span></div>
+    <div class="desc">從 Ousterhout 原書提煉的實務檢核表，適用於程式碼審查與設計討論。</div>
+    <div class="use"><b>應用場景：</b>PR 審查時用檢核表逐項確認，不必重讀原書。</div>
+    <div class="metric">版本 <b>1.0.1</b> ・ 套件描述（未驗證下載量）</div>
+  </article>
+
+  <article class="card" data-platform="gen" data-new="1" style="--g:0">
+    <div class="top"><div class="rank">D5</div><div>
+      <div class="name">software-design-philosophy</div><div class="repo">alpham8/agentic-webdev</div></div></div>
+    <div class="badges"><span class="badge">通用 SKILL.md</span><span class="badge new">NEW</span></div>
+    <div class="desc">以「複雜度是軟體工程的根本挑戰」為框架，引導 agent 管理耦合與認知負擔。</div>
+    <div class="use"><b>應用場景：</b>重構前先評估複雜度來源，決定是否值得拆分模組。</div>
+    <div class="metric">星數 <b>未取得</b> ・ 搜尋摘要</div>
+  </article>
+</div>
+
+<section class="note">
+  <h3>資料說明與限制</h3>
+  <ul>
+    <li><b>資料窗口與方法：</b>本次以 2026-12-06 當日網路搜尋為主（Claude Code、Copilot、Codex 與設計哲學四組查詢）。搜尋結果多為社群清單與聚合站，未取得即時 GitHub Trending 排行，故「當日熱度」為近似判斷，並非逐日計量。</li>
+  <li><b>星數驗證：</b>標示「API 驗證」的 grill-me、superpowers、anthropics/skills、gstack 數字沿用 2026-11-29 直接查詢值；本次 GitHub API 無法存取外部 repo（僅限本 session 授權範圍），其餘數字皆來自搜尋摘要，未逐一核對。</li>
+  <li><b>排名方式：</b>TOP 20 不分類，依熱度與實用性綜合判斷。第 11–20 名為官方功能與指令機制（非第三方 skill），依序灰度遞增。設計哲學專區獨立排序、不與 TOP 20 合併。</li>
+  <li><b>新上榜 (New)：</b>以相較 2026-11-29 快照是否出現為準，並非正式認定。</li>
+  <li><b>前一日 fallback：</b>本日已有可用資料，未觸發「沿用前一日前 5 名」規則。</li>
+  <li><b>參考來源：</b><a href="https://github.com/mattpocock/skills">mattpocock/skills</a>、<a href="https://github.com/obra/superpowers">obra/superpowers</a>、<a href="https://github.com/anthropics/skills">anthropics/skills</a>、<a href="https://github.com/garrytan/gstack">garrytan/gstack</a>、<a href="https://github.com/ComposioHQ/awesome-claude-skills">ComposioHQ/awesome-claude-skills</a>、<a href="https://github.com/github/awesome-copilot">github/awesome-copilot</a>、<a href="https://github.com/mhenke/john-ousterhout-skills">mhenke/john-ousterhout-skills</a>、<a href="https://github.com/ciembor/agent-rules-books">ciembor/agent-rules-books</a>、<a href="https://github.com/luoling8192/software-design-philosophy-skill">luoling8192/software-design-philosophy-skill</a>、<a href="https://docs.github.com/en/copilot/concepts/agents/about-agent-skills">GitHub Copilot · About agent skills</a>、<a href="https://developers.openai.com/codex/skills">OpenAI Codex · Agent Skills</a>、<a href="https://github.blog/changelog/2025-12-18-github-copilot-now-supports-agent-skills/">GitHub Changelog · Copilot Agent Skills</a>、<a href="https://skills.sh/">skills.sh</a>。</li>
+  </ul>
+</section>
+
+<footer>AI Skills Daily Report · 2026-12-06 19:15:10 UTC</footer>
+
+</div>
+
+<script>
+(function(){
+  var state = { platform: 'all', onlyNew: false };
+  var chips = document.querySelectorAll('.chip');
+  var cards = document.querySelectorAll('.grid .card');
+  var count = document.getElementById('count');
+  function apply(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var okP = state.platform === 'all' || c.dataset.platform === state.platform || c.dataset.platform === 'gen';
+      var okN = !state.onlyNew || c.dataset.new === '1';
+      var ok = okP && okN;
+      c.classList.toggle('hidden', !ok);
+      if(ok) shown++;
+    });
+    count.textContent = '顯示 ' + shown + ' / ' + cards.length;
+  }
+  chips.forEach(function(ch){
+    ch.addEventListener('click', function(){
+      var f = ch.dataset.filter, v = ch.dataset.value;
+      if(f === 'platform'){
+        state.platform = v;
+        document.querySelectorAll('.chip[data-filter="platform"]').forEach(function(x){
+          x.setAttribute('aria-pressed', x === ch ? 'true' : 'false');
+        });
+      } else if(f === 'new'){
+        state.onlyNew = !state.onlyNew;
+        ch.setAttribute('aria-pressed', state.onlyNew ? 'true' : 'false');
+      }
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
