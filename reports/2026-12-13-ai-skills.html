@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>AI Skills 熱門排行 — 2026-12-13</title>
+<style>
+  :root{
+    --bg:#0d1117;--surface:#161b22;--surface2:#21262d;--border:#30363d;
+    --blue:#58a6ff;--purple:#bc8cff;--green:#3fb950;--orange:#f0883e;--teal:#39d5c5;
+    --text:#e6edf3;--muted:#8b949e;
+  }
+  @media (prefers-color-scheme: light){
+    :root:not([data-theme="dark"]){
+      --bg:#f6f8fa;--surface:#ffffff;--surface2:#eef1f5;--border:#d0d7de;
+      --blue:#0969da;--purple:#8250df;--green:#1a7f37;--orange:#bc4c00;--teal:#0f766e;
+      --text:#1f2328;--muted:#59636e;
+    }
+  }
+  :root[data-theme="light"]{
+    --bg:#f6f8fa;--surface:#ffffff;--surface2:#eef1f5;--border:#d0d7de;
+    --blue:#0969da;--purple:#8250df;--green:#1a7f37;--orange:#bc4c00;--teal:#0f766e;
+    --text:#1f2328;--muted:#59636e;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans TC",sans-serif;line-height:1.6;padding:0 16px 48px}
+  .wrap{max-width:1100px;margin:0 auto}
+  header{padding:32px 0 20px;border-bottom:1px solid var(--border);margin-bottom:20px}
+  .eyebrow{color:var(--purple);font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  h1{font-size:clamp(24px,4vw,34px);margin:6px 0 8px}
+  .lead{color:var(--muted);font-size:15px}
+  .stamp{margin-top:12px;font-size:13px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+  .stamp b{color:var(--text);font-weight:600}
+  .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+  .toolbar .label{color:var(--muted);font-size:13px;margin-right:4px}
+  .chip{background:var(--surface);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 14px;font-size:14px;cursor:pointer;font-family:inherit}
+  .chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+  .chip.new-chip[aria-pressed="true"]{background:var(--orange);border-color:var(--orange)}
+  .count{color:var(--muted);font-size:13px;margin-left:auto}
+  .section-title{font-size:20px;margin:36px 0 6px;display:flex;align-items:center;gap:10px}
+  .section-title::before{content:"";width:4px;height:20px;background:var(--teal);border-radius:2px}
+  .section-note{color:var(--muted);font-size:13px;margin-bottom:14px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;position:relative;filter:grayscale(var(--g,0))}
+  .card.hidden{display:none}
+  .top{display:flex;align-items:flex-start;gap:12px}
+  .rank{flex:0 0 auto;width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-family:ui-monospace,Menlo,monospace;background:var(--surface2);color:var(--blue)}
+  .rank.top3{background:var(--orange);color:#fff}
+  .name{font-weight:700;font-size:16px;word-break:break-word}
+  .meta{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:12px;border:1px solid var(--border);border-radius:6px;padding:1px 8px;color:var(--muted)}
+  .tag.cc{color:var(--orange);border-color:var(--orange)}
+  .tag.cp{color:var(--blue);border-color:var(--blue)}
+  .tag.cx{color:var(--green);border-color:var(--green)}
+  .tag.new{color:#fff;background:var(--orange);border-color:var(--orange)}
+  .desc{font-size:14px;color:var(--text)}
+  .use{font-size:13px;color:var(--muted);border-top:1px dashed var(--border);padding-top:8px}
+  .use b{color:var(--teal);font-weight:600}
+  .heat{font-size:12px;color:var(--muted)}
+  .note{margin-top:28px;padding:14px 16px;border:1px solid var(--border);border-left:4px solid var(--orange);border-radius:8px;background:var(--surface);font-size:14px;color:var(--muted)}
+  .note b{color:var(--text)}
+  footer{margin-top:40px;color:var(--muted);font-size:12px;border-top:1px solid var(--border);padding-top:14px}
+  a{color:var(--blue)}
+  .empty{display:none;color:var(--muted);padding:24px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="eyebrow">Daily AI Skills Report</div>
+  <h1>AI Skills 熱門排行</h1>
+  <p class="lead">Claude Code、GitHub Copilot、OpenAI Codex 的熱門 skills 與自動化指令，依熱度與實用性排序（不分類）。</p>
+  <div class="stamp">報告生成時間 <b>2026-12-13 19:14:47 UTC</b> · 來源日期 <b>2026-12-13</b></div>
+</header>
+
+<div class="toolbar" role="group" aria-label="篩選">
+  <span class="label">平台</span>
+  <button class="chip" data-filter="platform" data-value="all" aria-pressed="true">全部</button>
+  <button class="chip" data-filter="platform" data-value="cc" aria-pressed="false">Claude Code</button>
+  <button class="chip" data-filter="platform" data-value="cp" aria-pressed="false">GitHub Copilot</button>
+  <button class="chip" data-filter="platform" data-value="cx" aria-pressed="false">Codex</button>
+  <span class="label" style="margin-left:10px">狀態</span>
+  <button class="chip new-chip" data-filter="new" data-value="all" aria-pressed="false">只看新上榜 (New)</button>
+  <span class="count" id="count"></span>
+</div>
+
+<h2 class="section-title">熱門 Skills 與自動化指令 TOP 12</h2>
+<p class="section-note">排名依各來源的使用量、星數與實用性綜合判斷；灰度規則：第 1–10 名全彩，第 11 名起灰度遞增（第 11 名為 0，第 20 名為 1）。</p>
+
+<div class="grid" id="grid">
+
+  <article class="card" data-platform="cc" data-new="false" style="--g:0">
+    <div class="top"><div class="rank top3">01</div><div><div class="name">frontend-design</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag">Anthropic 官方</span></div></div></div>
+    <div class="desc">引導 Claude 產出有明確設計方向的前端介面，避開千篇一律的 AI 風格，內建於 Claude Code。</div>
+    <div class="use"><b>應用場景：</b>落地頁、後台 UI、元件樣式重構。</div>
+    <div class="heat">熱度：各來源回報安裝數逾 27 萬（依第三方統計）</div>
+  </article>
+
+  <article class="card" data-platform="cc" data-new="false" style="--g:0">
+    <div class="top"><div class="rank top3">02</div><div><div class="name">superpowers</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag">obra</span></div></div></div>
+    <div class="desc">串起「腦力激盪 → 撰寫規格 → 隔離 git worktree → 測試驅動實作」的完整開發流程。</div>
+    <div class="use"><b>應用場景：</b>中大型功能開發，先對齊需求再動手寫程式。</div>
+    <div class="heat">熱度：常被列為 GitHub 星數最高的技能套件之一</div>
+  </article>
+
+  <article class="card" data-platform="cc" data-new="false" style="--g:0">
+    <div class="top"><div class="rank top3">03</div><div><div class="name">grill-me</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag">行為型技能</span></div></div></div>
+    <div class="desc">讓 Claude 反覆追問假設與取捨，逼出設計漏洞，而不是直接給答案。源自對 LLM 寫程式常見缺陷的觀察。</div>
+    <div class="use"><b>應用場景：</b>動工前的設計審查、需求釐清、架構決策。</div>
+    <div class="heat">熱度：被列為 Claude Code 行為型技能中星數最高者之一</div>
+  </article>
+
+  <article class="card" data-platform="cc" data-new="true" style="--g:0">
+    <div class="top"><div class="rank">04</div><div><div class="name">systematic-debugging</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag new">New</span><span class="tag">superpowers 套件</span></div></div></div>
+    <div class="desc">以系統化步驟追查根因（重現、隔離、假設驗證），避免憑直覺亂改程式碼。</div>
+    <div class="use"><b>應用場景：</b>難以重現的 bug、線上事故回溯、回歸問題定位。</div>
+    <div class="heat">安裝：<code>npx skills add obra/superpowers --skill systematic-debugging</code></div>
+  </article>
+
+  <article class="card" data-platform="cc" data-new="true" style="--g:0">
+    <div class="top"><div class="rank">05</div><div><div class="name">caveman</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag new">New</span><span class="tag">外掛</span></div></div></div>
+    <div class="desc">壓縮 Claude 的輸出用語，減少冗詞以節省 token，適合長時間的 agentic 任務。</div>
+    <div class="use"><b>應用場景：</b>長流程自動化、批次任務，降低 token 成本。</div>
+    <div class="heat">熱度：GitHub 星數約 8.6 萬（依評測文章）；評測稱輸出 token 約減 65%</div>
+  </article>
+
+  <article class="card" data-platform="cc" data-new="false" style="--g:0">
+    <div class="top"><div class="rank">06</div><div><div class="name">anthropics/skills</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag">官方套件庫</span></div></div></div>
+    <div class="desc">Anthropic 官方的技能集合，涵蓋文件、簡報、試算表與設計等常用工作流。</div>
+    <div class="use"><b>應用場景：</b>作為團隊自訂技能的參考範本與起點。</div>
+    <div class="heat">熱度：官方來源，持續被列為推薦安裝來源</div>
+  </article>
+
+  <article class="card" data-platform="cc" data-new="true" style="--g:0">
+    <div class="top"><div class="rank">07</div><div><div class="name">claude-seo（安全審查）</div><div class="meta"><span class="tag cc">Claude Code</span><span class="tag new">New</span></div></div></div>
+    <div class="desc">以 OWASP 標準為基礎的安全審查技能，檢查程式碼中的常見弱點。</div>
+    <div class="use"><b>應用場景：</b>PR 合併前的安全檢查、上線前掃描。</div>
+    <div class="heat">熱度：評測文章列為架構上較完整的安全類技能（來源資訊有限，待驗證）</div>
+  </article>
+
+  <article class="card" data-platform="cp" data-new="false" style="--g:0">
+    <div class="top"><div class="rank">08</div><div><div class="name">Copilot Agent Skills</div><div class="meta"><span class="tag cp">GitHub Copilot</span><span class="tag">官方功能</span></div></div></div>
+    <div class="desc">GitHub 於 2025-12 起支援的 Agent Skills；遵循開放規範，同一套技能可跨工具使用。</div>
+    <div class="use"><b>應用場景：</b>將專案內的細節流程封裝成技能，僅在相關任務時載入。</div>
+    <div class="heat">建議：通用規範用 custom instructions，細部流程用 skills</div>
+  </article>
+
+  <article class="card" data-platform="cp" data-new="true" style="--g:0">
+    <div class="top"><div class="rank">09</div><div><div class="name">documentation-writer</div><div class="meta"><span class="tag cp">GitHub Copilot</span><span class="tag new">New</span><span class="tag">awesome-copilot</span></div></div></div>
+    <div class="desc">來自 awesome-copilot 的文件撰寫技能，協助產出結構清楚的技術文件。</div>
+    <div class="use"><b>應用場景：</b>README、API 文件、內部說明的初稿產出。</div>
+    <div class="heat">安裝：<code>gh skill install github/awesome-copilot documentation-writer --agent claude-code --scope user</code></div>
+  </article>
+
+  <article class="card" data-platform="cp" data-new="false" style="--g:0">
+    <div class="top"><div class="rank">10</div><div><div class="name">awesome-copilot</div><div class="meta"><span class="tag cp">GitHub Copilot</span><span class="tag">社群目錄</span></div></div></div>
+    <div class="desc">收錄約 418 個 skills、instructions、custom agents 與 plugins 的官方整理目錄。</div>
+    <div class="use"><b>應用場景：</b>快速挑選並安裝現成技能，避免從零撰寫。</div>
+    <div class="heat">數量為快照，請以目錄即時頁面為準</div>
+  </article>
+
+  <article class="card" data-platform="cx" data-new="false" style="--g:0">
+    <div class="top"><div class="rank">11</div><div><div class="name">AGENTS.md + Codex Skills</div><div class="meta"><span class="tag cx">Codex</span><span class="tag">官方文件</span></div></div></div>
+    <div class="desc">AGENTS.md 放專案長期規則（建置、測試、審查要求），repo 內的 <code>.agents/skills/</code> 放可重複的工作流程。</div>
+    <div class="use"><b>應用場景：</b>統一團隊的建置指令與 code review 標準。</div>
+    <div class="heat">來源：OpenAI 官方文件與 2026-03 Agents SDK 實作範例</div>
+  </article>
+
+  <article class="card" data-platform="cx" data-new="false" style="--g:0.11">
+    <div class="top"><div class="rank">12</div><div><div class="name">Codex Automations（每日指引檢查）</div><div class="meta"><span class="tag cx">Codex</span><span class="tag">自動化</span></div></div></div>
+    <div class="desc">排程每日執行，檢查 AGENTS.md 是否有缺漏並提出補充建議。</div>
+    <div class="use"><b>應用場景：</b>讓專案規則隨開發持續更新，減少過期指引。</div>
+    <div class="heat">來源：OpenAI Codex 官方自動化範例</div>
+  </article>
+
+</div>
+
+<p class="empty" id="empty">目前篩選條件下沒有符合的項目。</p>
+
+<div class="note">
+  <b>資料說明：</b>本次以公開網路搜尋彙整，多數熱度數據來自第三方評測與文章，並非統一的即時統計；排名為判斷性排序，非精確計量。
+  Copilot 與 Codex 的「當日熱門」排行目前缺乏可靠的即時來源，列入者以官方文件與社群目錄為主。
+  部分「New」標記依與上一期（2026-12-06）報告比對得出。
+</div>
+
+<footer>
+  AI Skills 熱門排行 · 2026-12-13 · 每日自動產生 · 上一期：<a href="2026-12-06-ai-skills.html">2026-12-06</a>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.card'));
+  var state = { platform: 'all', isNew: false };
+  function apply(){
+    var shown = 0;
+    cards.forEach(function(c){
+      var okP = state.platform === 'all' || c.dataset.platform === state.platform;
+      var okN = !state.isNew || c.dataset.new === 'true';
+      var show = okP && okN;
+      c.classList.toggle('hidden', !show);
+      if (show) shown++;
+    });
+    document.getElementById('count').textContent = '顯示 ' + shown + ' / ' + cards.length;
+    document.getElementById('empty').style.display = shown ? 'none' : 'block';
+  }
+  document.querySelectorAll('.chip').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var f = btn.dataset.filter, v = btn.dataset.value;
+      if (f === 'platform') {
+        state.platform = v;
+        document.querySelectorAll('.chip[data-filter="platform"]').forEach(function(b){
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+      } else if (f === 'new') {
+        state.isNew = !state.isNew;
+        btn.setAttribute('aria-pressed', String(state.isNew));
+      }
+      apply();
+    });
+  });
+  apply();
+})();
+</script>
+</body>
+</html>
